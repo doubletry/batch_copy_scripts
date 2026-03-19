@@ -1,30 +1,36 @@
 # batch_copy_scripts
 
-批量复制脚本集合。
+A collection of batch copy scripts for Windows.
 
 ---
 
 ## batch_copy.bat
 
-一个 Windows CMD 批处理脚本，运行后弹出文件选择对话框，将所选文件在**其所在目录**下复制 2000 份。
+A Windows CMD batch script that opens a file-picker dialog and copies the chosen file **2000 times** in the same directory.
 
-### 使用方法
+### Usage
 
-1. 双击运行 `batch_copy.bat`，或在命令提示符中执行：
+1. Double-click `batch_copy.bat`, or run it from a Command Prompt:
    ```
    batch_copy.bat
    ```
-2. 在弹出的文件选择窗口中，找到并选择需要复制的文件，点击"打开"。
-3. 脚本将自动在该文件所在目录下生成 2000 个副本，命名格式为：
+2. A system file-open dialog will appear. Select the file you want to copy and click **Open**.
+3. The script will create 2000 copies alongside the original file, named:
    ```
-   原文件名_copy_1.扩展名
-   原文件名_copy_2.扩展名
+   filename_copy_1.ext
+   filename_copy_2.ext
    ...
-   原文件名_copy_2000.扩展名
+   filename_copy_2000.ext
    ```
-4. 复制完成后按任意键退出。
+4. Progress is printed every 500 files. Press any key to exit when done.
 
-### 系统要求
+### Requirements
 
 - Windows 7 / 8 / 10 / 11
-- 系统内置的 PowerShell（用于显示文件选择对话框）
+- PowerShell (built into Windows — used to display the file-picker dialog)
+
+### Notes
+
+- The script is ASCII-only and works correctly regardless of the Windows system code page (including Chinese GBK/CP936 systems).
+- If any copies fail (e.g., insufficient disk space) the script counts and reports the number of failures at the end.
+
